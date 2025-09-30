@@ -22,10 +22,18 @@ public static class ServiceCollectionExtensions
             options.UseNpgsql(connectionString, o => o.UseVector());
         });
 
-        // External clients
+        var ollamaSection = configuration.GetSection("Ollama");
+        var ollamaUri = ollamaSection.GetValue<string>("Uri");
+        var ollamaModel = ollamaSection.GetValue<string>("DefaultModel");
+
+        if (string.IsNullOrWhiteSpace(ollamaUri) || string.IsNullOrWhiteSpace(ollamaModel))
+        {
+            throw new InvalidOperationException("Ollama configuration is missing or incomplete in appsettings.");
+        }
+
         services.AddTransient(_ => new OllamaApiClient(
-            uriString: "http://localhost:11434",
-            defaultModel: "mxbai-embed-large"
+            uriString: ollamaUri,
+            defaultModel: ollamaModel
         ));
 
         // Repositories

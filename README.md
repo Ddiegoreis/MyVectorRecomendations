@@ -180,7 +180,6 @@ curl -k -X POST https://localhost:7000/v1/recomendations/prompt \
 
 ## Próximos passos (sugestões)
 
-- Expor configuração do Ollama (URL/modelo) via `appsettings` e `IOptions`.
 - Adicionar migrações EF e pipeline de CI para migração automática em dev.
 - Validar payloads com FluentValidation e anotações de data annotations.
 - Adicionar testes de unidade para Services e Repositories.

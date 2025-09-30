@@ -43,8 +43,10 @@ public class RecomendationService(
     public async Task<List<Recomendation>> SearchByPromptAsync(string prompt, int top = 3, CancellationToken ct = default)
     {
         var embedService = _ollama.AsTextEmbeddingGenerationService();
-    var embedding = await embedService.GenerateEmbeddingAsync(prompt, kernel: null, cancellationToken: ct);
-    var arr = embedding.ToArray();
-    return await _recs.GetTopSimilarAsync(arr, top, ct);
+
+        var embedding = await embedService.GenerateEmbeddingAsync(prompt, kernel: null, cancellationToken: ct);
+        var arr = embedding.ToArray();
+
+        return await _recs.GetTopSimilarAsync(arr, top, ct);
     }
 }
