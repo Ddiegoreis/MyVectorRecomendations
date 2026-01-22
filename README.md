@@ -132,7 +132,7 @@ dotnet build
 dotnet run
 ```
 
-A API subirá (por padrão) em `http://localhost:5000` e `https://localhost:7000` (ou conforme seu `launchSettings.json`).
+A API subirá (por padrão) em `http://localhost:5000` e `https://localhost:7000`.
 
 ### 5) Testar rapidamente
 
